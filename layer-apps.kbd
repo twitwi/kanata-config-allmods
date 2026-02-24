@@ -1,0 +1,46 @@
+
+;; Custom apps layer
+;; can use either push-msg (for the companion) or cmd (if enabled)
+
+(deflayermap (apps)
+
+	;; ;;SPLIT70: 8 (push-msg exec APP2+)
+	;; ;;MAIN: 7 (push-msg exec APP2+)
+    ;; most generic, companion does the mapping to name and command
+    y (push-msg exec APP1)
+    u (push-msg exec APP2)
+    i (push-msg exec APP3)
+    o (push-msg exec APP4)
+    p (push-msg exec APP5)
+    [ (push-msg exec APP6)
+    ] (push-msg exec APP7)
+    \ (push-msg exec APP8)
+
+    6 (push-msg exec APP1+)
+    7 (push-msg exec APP2+)
+    8 (push-msg exec APP3+)
+    9 (push-msg exec APP4+)
+    0 (push-msg exec APP5+)
+    - (push-msg exec APP6+)
+    = (push-msg exec APP7+)
+
+    n (push-msg exec APP1-)
+    m (push-msg exec APP2-)
+    , (push-msg exec APP3-)
+    . (push-msg exec APP4-)
+    / (push-msg exec APP5-)
+
+    ;; home row
+    h (push-msg exec APPH1)
+    j (push-msg exec APPH2)
+    k (push-msg exec APPH3)
+    l (push-msg exec APPH4)
+    ; (push-msg exec APPH5)
+    ' (push-msg exec APPH6)
+
+
+
+    ;; more hard coded, does not require the companion
+    ;;i (push-msg exec-named 🏃🏼 RUN)
+    ;;i (t! NAMED "🏃🏼" (cmd bash -l -c /home/twilight/doc/config/bin/trailstats))
+)

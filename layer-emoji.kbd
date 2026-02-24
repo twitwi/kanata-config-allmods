@@ -1,0 +1,29 @@
+
+(deflayermap (emoji1)
+    ;;, (macro C-S-s S-2 S-1 i S-2 ret)
+	h (t! NAMED 😀 (macro C-S-s kp1 / kp6 kp0 kp0 ret))
+	j (t! NAMED 😁 (macro C-S-s kp1 / kp6 kp0 kp1 ret))
+	k (t! NAMED 😂 (macro C-S-s kp1 / kp6 kp0 kp2 ret))
+	l (t! NAMED 😃 (macro C-S-s kp1 / kp6 kp0 kp3 ret))
+	; (t! NAMED 😄 (macro C-S-s kp1 / kp6 kp0 kp4 ret))
+	' (t! NAMED 😅 (macro C-S-s kp1 / kp6 kp0 kp5 ret))
+	n (t! NAMED 😆 (macro C-S-s kp1 / kp6 kp0 kp6 ret))
+	m (t! NAMED 😇 (macro C-S-s kp1 / kp6 kp0 kp7 ret))
+	, (t! NAMED 😈 (macro C-S-s kp1 / kp6 kp0 kp8 ret))
+	. (t! NAMED 😉 (macro C-S-s kp1 / kp6 kp0 kp9 ret))
+
+
+
+
+
+	;;, (cmd ydotool type 🕯️)
+	;;i (cmd ydotool type 😌)
+	;;k (cmd ydotool type 😼)
+	;;l (cmd ydotool type 😩)
+	;;m (cmd ydotool type 🧐)
+	;;n (cmd ydotool type 🥺)
+	;;o (cmd ydotool type 😭)
+	;;p (cmd ydotool type 👏)
+	;;u (cmd ydotool type 😋)
+	;;y (cmd ydotool type 🥳)
+)

@@ -1,0 +1,24 @@
+
+;; Layout from axlefublr
+;; Left hand side of the keyboard, for function keys.
+
+(defvirtualkeys mode-fkeys (layer-while-held fkeys))
+(deflayermap (fkeys)
+        caps (multi caps (on-press toggle-vkey mode-fkeys))
+
+	f F1
+	d F2
+	s F3
+	r F4
+	e F5
+	w F6
+	v F7
+	c F8
+	x F9
+	a F10
+	q F11
+	z F12
+
+	esc (cmd bash -c "kanata-companion") ;; if cmd enabled, easily start the companion
+    g (cmd bash -c "kanamegata/tool-split.sh")
+)

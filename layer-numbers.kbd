@@ -1,0 +1,47 @@
+
+
+;; Supposing we don't combine with modifiers, we put numbers on both sides.
+;; - on the left hand, with the layout from axlefublr (coherent with F1...F10 keys).
+;; - on the right hand, to replicate a numpad
+;; 
+;; Keypad numbers are used to avoid dependency on the underlying layout (us has direct access, fr not)
+
+
+(defvirtualkeys numberslock (layer-while-held numbers))
+(deflayermap (numbers)
+    caps (multi caps (on-press toggle-vkey numberslock))
+    
+    ;; left hand, like layer-fkeys.kbd
+
+	a kp0
+	c kp8
+	d kp2
+	e kp5
+	f kp1
+	q eql
+	r kp4
+	s kp3
+	v kp7
+	w kp6
+	x kp9
+
+    ;; right hand, numpad like
+    
+    n kp0
+    m kp1
+    , kp2
+    . kp3
+    j kp4
+    k kp5
+    l kp6
+    u kp7
+    i kp8
+    o kp9
+    p kp-
+    ; kp+
+    / kp.
+    8 kp/
+    9 kp*
+    0 bspc
+    ' enter
+)

@@ -1,0 +1,6 @@
+
+(deflayermap (capsy)
+	j MediaPlayPause
+	i VolumeUp
+	k VolumeDown
+)

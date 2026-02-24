@@ -1,0 +1,43 @@
+
+;; Design approach, evolved from
+;; - left-hand inverted-T for mouse motion
+;; - slow motion mode on "i"
+;; - mouse wheel at the position of pgup/pgdn (right pinky)
+;; - buttons with the right index
+;; - keep modifiers accessible (alt on left, ctrl and shift on the right)
+;; - have some closer esc key on the left pinky
+
+(defvirtualkeys mouselock (layer-while-held mouse))
+(deflayermap (mouse)
+	caps (multi caps (on-press toggle-vkey mouselock))
+
+	spc ret
+	i (layer-while-held mouse-slow)
+	q esc
+
+	;;j (multi mlft (on-release tap-vkey any-modifier))
+	;;u (multi mrgt (on-release tap-vkey any-modifier))
+	;;m (multi mmid (on-release tap-vkey any-modifier))
+	j mlft
+	u mrgt
+	m mmid
+	, pgup
+	. pgdn
+
+	p (mwheel-up    30 60)
+	; (mwheel-down  30 60)
+	w (mwheel-left  20 60)
+	r (mwheel-right 20 60)
+
+	s (movemouse-accel-left  6 200 1 10)
+	d (movemouse-accel-down  6 200 1 10)
+	e (movemouse-accel-up    6 200 1 10)
+	f (movemouse-accel-right 6 200 1 10)
+)
+
+(deflayermap (mouse-slow)
+	s (movemouse-left  6 1)
+	d (movemouse-down  6 1)
+	e (movemouse-up    6 1)
+	f (movemouse-right 6 1)
+)

@@ -1,0 +1,97 @@
+
+;; One layer for each hand (typically lefthalf is for typing with the left hand, holding the modifier under the right index)
+;; When any is caps-locked, it switches to both together (single hand / mouse, mode)
+
+(deflayermap (customlefthalf)
+	caps (multi caps (layer-switch customlock))
+    ` esc
+    1 F1   2 F2   3 F3   4 F4   5 F5
+    6 F6   7 F7   8 F8   9 F9   0 F10
+    - F11   = F12
+
+    w PrintScreen
+
+	f (t! NAMED "desktop-right" M-C-right)
+	s (t! NAMED "desktop-left" M-C-left)
+	d A-tab
+	e A-S-tab
+	g tab
+	t bspc
+
+    ;; generic shortcuts for cut/copy/paste (more editor agnostic)
+	x S-del
+	c C-ins
+	v S-ins
+)
+
+(deflayermap (customrighthalf)
+	caps (multi caps (layer-switch customlock))
+    ` esc
+    1 F1   2 F2   3 F3   4 F4   5 F5
+    6 F6   7 F7   8 F8   9 F9   0 F10
+    - F11   = F12
+
+    ;; left column
+	y bspc
+	h ret
+	n tab
+    
+    ;; arrows inverted-T, surrounded with home/end pgup/pgdown
+	u home
+	i up
+	o end
+	p pgup
+	[ del
+
+	j left
+	k down
+	l rght
+	; pgdn
+
+)
+
+(deflayermap (customlock)
+	caps (multi caps (layer-switch default))
+
+    ` esc
+    1 F1   2 F2   3 F3   4 F4   5 F5
+    6 F6   7 F7   8 F8   9 F9   0 F10
+    - F11   = F12
+
+    ;;;;;; lefthal
+
+    w PrintScreen
+
+	f (t! NAMED "desktop-right" M-C-right)
+	s (t! NAMED "desktop-left" M-C-left)
+	d A-tab
+	e A-S-tab
+	g tab
+	t bspc
+
+    ;; generic shortcuts for cut/copy/paste (more editor agnostic)
+	x S-del
+	c C-ins
+	v S-ins
+
+    ;;;;;; righthalf
+
+    ;; left column
+	y bspc
+	h ret
+	n tab
+    
+    ;; arrows inverted-T, surrounded with home/end pgup/pgdown
+	u home
+	i up
+	o end
+	p pgup
+	[ del
+
+	j left
+	k down
+	l rght
+	; pgdn
+
+)
+

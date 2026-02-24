@@ -1,0 +1,40 @@
+
+;; all keys can be modifiers
+;; XX stands for "do "nothing
+(deflayermap (default)
+  ;; some possible keys (if additions are neede)
+  ;;
+  ;; `   1 2 3 4 5 … 9 0 - =
+  ;; tab q w e r t … o p [ ] \
+  ;; caps a s d f … k l ; '
+  ;; lsft z … b n m , . /
+  ;; 
+
+    ;; upper row (including 2 lmet (window key))
+    w (t! stealthmod w lmet)
+    o (t! stealthmod o lmet)
+
+    ;; home row
+ caps (t! stealthmod caps (layer-while-held capsy))
+    a (t! stealthmod a lalt) 
+    s (t! stealthmod s lsft)
+    d (t! stealthmod d lctl)
+    f (t! NAMED ≛ (t! stealthmod f (layer-while-held customrighthalf)))
+    g (t! stealthmod g (layer-while-held numbers))
+    h (t! stealthmod h (layer-while-held numbers))
+    j (t! NAMED ≛ (t! stealthmod j (layer-while-held customlefthalf)))
+    k (t! stealthmod k rctl)
+    l (t! stealthmod l rsft)
+    ; (t! stealthmod ; lalt)
+    ' (t! stealthmod ' ralt)
+
+    z (t! NAMED 😋 (t! stealthmod z (layer-while-held emoji1)))
+
+    ;; bottow row
+    b (t! stealthmod b (layer-while-held apps))
+    m (t! stealthmod m (layer-while-held fkeys))
+
+    ;; space bar
+  spc (t! stealthmod spc (layer-while-held mouse))
+
+)

@@ -1,0 +1,43 @@
+
+;; May require some variables to be defined (depending on the feature used)
+;; Here are suggested values to copy in your main file:
+;; (defvar tt 400) ;; tap/press time (quickly type and then press again to auto repeat instead of triggering the modifier)
+;; (defvar ht 400) ;; hold time (after that time of pressed, a key is forcefully a modifier)
+
+
+;; Symbiosis with kanata-companion
+;; a no-operation template to name the keys in the companion
+(deftemplate NAMED (name content) $content)
+
+
+
+;; Home-row (any key) modifier, different versions
+;; I typically use the first one.
+;; - It is good because it is systematic.
+;; - I cannot have special cases because there are too many conflicts between home row mods and dvorak/bépo (that uses the row a lot)
+;; 1455 modification has 2 issues for me:
+;; - timeout (so cannot keep a modifier too long, e.g. to use in conjuction with the mouse)
+;; - the disabling of mods after some key stroke breaks my "typing then RETURN shortcut (mod+key)"
+(deftemplate homerowrealease (char mod)
+	(tap-hold-release $tt $ht $char $mod)
+)
+(deftemplate homerow1455 (char mod)
+	(switch 
+	  ((key-timing $streak-count less-than $streak-time)) $char break
+	  () (tap-hold-release-timeout $tap-timeout $hold-timeout $char $mod $char reset-timeout-on-press) break
+	)
+)
+(deftemplate homerow1455notimeout (char mod)
+	(switch 
+	  ((key-timing $streak-count less-than $streak-time)) $char break
+	  () (tap-hold-release $tap-timeout $hold-timeout $char $mod) break
+	)
+)
+;; (defvar ;; homerow1455 variables
+;;   streak-count 3
+;;   streak-time 525
+;;   tap-timeout 400
+;;   hold-timeout 400
+;;   chord-timeout 50
+;; )
+

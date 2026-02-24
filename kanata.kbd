@@ -1,0 +1,52 @@
+(defcfg
+	process-unmapped-keys yes
+	
+	;; I use my kanata-companion for "safety" (shell commands are configured in the companion, not in these kbd files)
+	;; still not migrated everything...
+	danger-enable-cmd yes
+    
+	linux-continue-if-no-devs-found yes
+    ;; movemouse-inherit-accel-state yes
+	allow-hardware-repeat false
+	concurrent-tap-hold yes
+	linux-unicode-termination space
+	log-layer-changes no
+	rapid-event-delay 0
+)
+
+(defsrc)
+
+;; The core motivation of the approach is from https://axlefublr.github.io/erm/
+;; IMPORTANT: there is no perfect solution for homerow modifiers,
+;;            axlefublr's config is a good choice (if you can't stand delays)
+;;            but it involves changing how you type (when fast)
+;;            so please read https://axlefublr.github.io/erm/#an-important-caveat
+;; This is mainly a trimed down and much tuned version of the above config.
+
+(include conditional.kbd)
+
+;; Variables for the utils
+(defvar tt 400) ;; tap/press time (quickly type and then press again to auto repeat instead of triggering the modifier)
+(defvar ht 400) ;; hold time (after that time of pressed, a key is forcefully a modifier)
+;;
+(include utils.kbd)
+
+;; Choosing the way we do homerow mods
+(deftemplate stealthmod (char mod)
+	(t! homerowrealease $char $mod)
+	;;(t! homerow1455notimeout $char $mod) ;; need more variables (see utils)
+)
+
+;; Split layer in several files for readability (but can contain several layers, e.g. custom)
+(include layer-default.kbd) ;; main layer with all homerowmods trigger
+;; all funky layers can be caps-locked (by taping caps while holding the modifier)
+(include layer-custom.kbd) ;; easy access layers, very custom
+(include layer-apps.kbd) ;; shortcuts to starts apps
+(include layer-fkeys.kbd) ;; function keys (especially if your keyboard is missing this row)
+(include layer-numbers.kbd) ;; numbers and numpad
+(include layer-mouse.kbd) ;; mouse motion mode
+(include layer-capsy.kbd) ;; caps modifier, media keys
+(include layer-emoji.kbd) ;; layers to type often used emojis
+
+
+
