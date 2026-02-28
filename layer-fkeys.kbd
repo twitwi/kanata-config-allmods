@@ -20,5 +20,5 @@
 	z F12
 
 	esc (cmd bash -c "kanata-companion") ;; if cmd enabled, easily start the companion
-    g (cmd bash -c "kanamegata/tool-split.sh")
+    g (cmd bash -c "./tool-split.sh")
 )

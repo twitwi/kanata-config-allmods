@@ -1,4 +1,8 @@
 (defcfg
+        linux-dev-names-exclude (
+          "HS Epomaker Split 70 Keyboard"
+        )
+
 	process-unmapped-keys yes
 	
 	;; I use my kanata-companion for "safety" (shell commands are configured in the companion, not in these kbd files)

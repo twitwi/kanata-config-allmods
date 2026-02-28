@@ -17,6 +17,7 @@
 	e A-S-tab
 	g tab
 	t bspc
+        b ret
 
     ;; generic shortcuts for cut/copy/paste (more editor agnostic)
 	x S-del
